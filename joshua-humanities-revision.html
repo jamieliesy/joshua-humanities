@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASE FILE № 2261 — Humanities Revision Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211c16;
+  --paper:#f1e7cd;
+  --paper-2:#e6d7ae;
+  --paper-3:#dcc990;
+  --night:#12151c;
+  --night-2:#1b202b;
+  --night-3:#242b39;
+  --line:#3a4254;
+  --stamp-red:#a83a2c;
+  --stamp-red-bright:#c94631;
+  --gold:#c6953a;
+  --gold-bright:#e0b04f;
+  --off-white:#eee6d4;
+  --muted:#9aa3b8;
+  --font-stamp:'Special Elite', 'Courier New', monospace;
+  --font-body:'Source Serif 4', Georgia, serif;
+  --font-ui:'Inter', system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--night);
+  color:var(--off-white);
+  font-family:var(--font-ui);
+  min-height:100vh;
+}
+::selection{background:var(--gold); color:var(--ink);}
+
+/* subtle paper-grain texture on dark bg */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.05;
+  background-image:radial-gradient(circle at 2px 2px, #fff 1px, transparent 0);
+  background-size:22px 22px;
+}
+
+/* ---------- TOP BAR ---------- */
+header.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(18,21,28,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px;
+  flex-wrap:wrap; gap:10px;
+}
+.brand{
+  font-family:var(--font-stamp);
+  letter-spacing:.06em;
+  font-size:15px;
+  color:var(--gold-bright);
+  display:flex; align-items:center; gap:10px;
+}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--stamp-red-bright); box-shadow:0 0 8px var(--stamp-red-bright); flex:none;}
+.brand small{display:block; font-family:var(--font-ui); color:var(--muted); font-size:11px; letter-spacing:.04em; margin-top:2px;}
+
+nav.tabs{display:flex; gap:6px; flex-wrap:wrap;}
+nav.tabs button{
+  font-family:var(--font-ui);
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:.02em;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  padding:9px 14px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:.18s;
+}
+nav.tabs button:hover{color:var(--off-white); border-color:var(--line);}
+nav.tabs button.active{
+  color:var(--night);
+  background:var(--gold-bright);
+  border-color:var(--gold-bright);
+}
+
+main{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 20px 80px;}
+.tab-panel{display:none; animation:fade .35s ease;}
+.tab-panel.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+/* ---------- SHARED BITS ---------- */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+h1,h2,h3{font-family:var(--font-stamp); font-weight:400; letter-spacing:.01em; margin:0 0 6px;}
+.stamp{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--font-stamp);
+  font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--stamp-red-bright);
+  border:2px solid var(--stamp-red-bright);
+  padding:3px 9px;
+  border-radius:3px;
+  transform:rotate(-2deg);
+  background:rgba(168,58,44,.08);
+}
+.badge{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:20px;
+  background:var(--night-3);
+  border:1px solid var(--line);
+  color:var(--off-white);
+  margin:3px 5px 3px 0;
+}
+.badge.gold{border-color:var(--gold); color:var(--gold-bright);}
+.badge.red{border-color:var(--stamp-red); color:var(--stamp-red-bright);}
+
+/* ---------- HERO / OVERVIEW ---------- */
+.hero{
+  padding:64px 0 30px;
+  border-bottom:1px dashed var(--line);
+  margin-bottom:40px;
+}
+.hero .eyebrow{margin-bottom:14px;}
+.hero h1{
+  font-size:clamp(32px,5vw,54px);
+  color:var(--off-white);
+  line-height:1.05;
+  max-width:760px;
+}
+.hero h1 span{color:var(--gold-bright);}
+.hero p.lede{
+  font-family:var(--font-body);
+  font-size:17px;
+  color:var(--muted);
+  max-width:600px;
+  margin-top:14px;
+  line-height:1.6;
+}
+.folder-row{display:flex; gap:18px; margin-top:34px; flex-wrap:wrap;}
+.folder-card{
+  flex:1 1 260px;
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:6px;
+  padding:22px 22px 20px;
+  position:relative;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.55);
+  border-top:6px solid var(--gold);
+  cursor:pointer;
+  transition:transform .2s;
+}
+.folder-card:nth-child(2){border-top-color:var(--stamp-red);}
+.folder-card:hover{transform:translateY(-4px);}
+.folder-card .tag{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#6b5b33;}
+.folder-card h3{font-size:22px; margin:6px 0 8px; color:var(--ink);}
+.folder-card p{font-family:var(--font-body); font-size:14.5px; margin:0 0 12px; color:#3d3626;}
+.folder-card .meta{display:flex; gap:14px; font-family:var(--font-mono); font-size:12px; color:#665c3f;}
+
+/* quick briefing grid */
+.brief-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:40px;}
+.brief-card{
+  background:var(--night-2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:18px 18px;
+}
+.brief-card h4{margin:0 0 10px; font-family:var(--font-ui); font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:var(--gold-bright);}
+.brief-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--off-white); line-height:1.7;}
+.brief-card .big{font-family:var(--font-stamp); font-size:30px; color:var(--off-white); line-height:1;}
+.brief-card .sub{font-size:12px; color:var(--muted); margin-top:4px;}
+
+.ao-bar-wrap{margin-top:10px;}
+.ao-bar-label{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:3px;}
+.ao-bar{height:9px; border-radius:5px; background:var(--night-3); overflow:hidden; margin-bottom:12px;}
+.ao-bar > div{height:100%; background:linear-gradient(90deg, var(--gold), var(--gold-bright));}
+
+/* ---------- SECTION HEADERS ---------- */
+.section-head{margin:56px 0 26px;}
+.section-head h2{font-size:30px; color:var(--off-white);}
+.section-head p{font-family:var(--font-body); color:var(--muted); max-width:640px; font-size:15px; line-height:1.6; margin-top:4px;}
+
+/* ---------- SOCIAL STUDIES: ISSUE DOSSIERS ---------- */
+.issue-list{display:flex; flex-direction:column; gap:16px;}
+.issue{
+  background:var(--night-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.issue-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 20px;
+  cursor:pointer;
+  gap:16px;
+}
+.issue-head:hover{background:var(--night-3);}
+.issue-num{
+  font-family:var(--font-stamp);
+  font-size:13px;
+  color:var(--night);
+  background:var(--gold-bright);
+  width:34px;height:34px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex:none;
+}
+.issue-title{flex:1;}
+.issue-title h3{font-size:19px; margin:0; color:var(--off-white); font-family:var(--font-ui); font-weight:700;}
+.issue-title .inquiry{font-family:var(--font-body); font-style:italic; color:var(--muted); font-size:13.5px; margin-top:2px;}
+.chevron{font-size:18px; color:var(--muted); transition:transform .25s; flex:none;}
+.issue.open .chevron{transform:rotate(180deg);}
+.issue-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+.issue.open .issue-body{max-height:4000px;}
+.issue-body-inner{padding:0 22px 26px;}
+
+.key-understandings{
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:8px;
+  padding:16px 18px;
+  margin:6px 0 18px;
+}
+.key-understandings .lbl{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#6b5b33; margin-bottom:8px;}
+.key-understandings ul{margin:0; padding-left:18px; font-family:var(--font-body); font-size:14.5px; line-height:1.65;}
+
+.concepts-row{margin-bottom:18px;}
+.concepts-row .lbl{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+
+.gq{border-top:1px solid var(--line); padding-top:14px;}
+.gq-item{border-bottom:1px solid var(--line);}
+.gq-q{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 4px; cursor:pointer; gap:10px;
+}
+.gq-q span.qtext{font-family:var(--font-ui); font-weight:600; font-size:14.5px; color:var(--off-white);}
+.gq-plus{font-family:var(--font-mono); color:var(--gold-bright); font-size:16px; flex:none;}
+.gq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+.gq-item.open .gq-a{max-height:800px;}
+.gq-a-inner{padding:2px 4px 16px; font-family:var(--font-body); font-size:14px; line-height:1.7; color:var(--off-white);}
+.gq-a-inner ul{margin:4px 0; padding-left:20px;}
+.gq-a-inner ul ul{padding-left:18px; color:var(--muted);}
+
+/* ---------- HISTORY TIMELINE ---------- */
+.timeline-nav{
+  display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; margin-bottom:8px;
+  scrollbar-width:thin;
+}
+.timeline-nav::-webkit-scrollbar{height:6px;}
+.timeline-nav::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+.era-btn{
+  flex:none;
+  font-family:var(--font-ui); font-weight:600; font-size:12.5px;
+  background:var(--night-2); border:1px solid var(--line); color:var(--muted);
+  padding:12px 16px; border-radius:8px; cursor:pointer; text-align:left;
+  min-width:150px; transition:.18s;
+  position:relative;
+}
+.era-btn .yr{display:block; font-family:var(--font-mono); font-size:11px; color:var(--gold-bright); margin-bottom:3px;}
+.era-btn:hover{border-color:var(--gold);}
+.era-btn.active{background:var(--night-3); border-color:var(--gold-bright); color:var(--off-white);}
+.era-btn .star{position:absolute; top:6px; right:8px; color:var(--stamp-red-bright); font-size:11px;}
+
+.timeline-rail{height:3px; background:linear-gradient(90deg, var(--gold), var(--stamp-red)); border-radius:3px; margin-bottom:26px; opacity:.6;}
+
+.era-panel{display:none; background:var(--night-2); border:1px solid var(--line); border-radius:10px; padding:26px 28px;}
+.era-panel.active{display:block; animation:fade .3s ease;}
+.era-panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:10px;}
+.era-panel h3{font-size:23px; color:var(--off-white); font-family:var(--font-ui); font-weight:800; margin:0;}
+.era-panel .focus{font-family:var(--font-body); font-style:italic; color:var(--muted); font-size:14px; margin:4px 0 16px;}
+
+.subtopic{margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid var(--line);}
+.subtopic:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+.subtopic-head{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+.subtopic-head h4{margin:0; font-family:var(--font-ui); font-weight:700; font-size:15.5px; color:var(--gold-bright);}
+.subtopic ul{font-family:var(--font-body); font-size:14px; line-height:1.7; margin:4px 0; padding-left:20px;}
+.subtopic ul ul{color:var(--muted); font-size:13.5px;}
+.outcomes{
+  background:var(--night-3); border-radius:7px; padding:10px 14px; margin-top:8px;
+  font-family:var(--font-ui); font-size:12.5px; color:var(--off-white); line-height:1.6;
+}
+.outcomes b{color:var(--gold-bright); font-size:11px; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:4px; font-family:var(--font-mono);}
+
+/* ---------- QUIZ ---------- */
+.quiz-wrap{max-width:640px; margin:0 auto;}
+.quiz-card{
+  background:var(--paper); color:var(--ink); border-radius:12px; padding:30px 28px;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+}
+.quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-family:var(--font-mono); font-size:12px; color:#6b5b33;}
+.quiz-progress{height:6px; background:var(--paper-3); border-radius:4px; overflow:hidden; margin-bottom:22px;}
+.quiz-progress > div{height:100%; background:var(--stamp-red); transition:width .3s;}
+.quiz-q{font-family:var(--font-ui); font-weight:700; font-size:18px; margin-bottom:18px; line-height:1.4;}
+.quiz-opts{display:flex; flex-direction:column; gap:10px;}
+.quiz-opt{
+  text-align:left; font-family:var(--font-body); font-size:15px;
+  background:#fff; border:2px solid var(--paper-3); border-radius:8px;
+  padding:12px 14px; cursor:pointer; transition:.15s; color:var(--ink);
+}
+.quiz-opt:hover{border-color:var(--gold);}
+.quiz-opt.correct{border-color:#2f7a4d; background:#e3f3e6;}
+.quiz-opt.wrong{border-color:var(--stamp-red); background:#f7e2de;}
+.quiz-opt:disabled{cursor:default;}
+.quiz-explain{margin-top:16px; font-family:var(--font-body); font-size:13.5px; background:var(--paper-2); border-radius:8px; padding:12px 14px; display:none;}
+.quiz-explain.show{display:block;}
+.quiz-footer{display:flex; justify-content:space-between; align-items:center; margin-top:22px;}
+.quiz-next{
+  font-family:var(--font-ui); font-weight:700; font-size:13px;
+  background:var(--stamp-red); color:#fff; border:none; padding:11px 20px; border-radius:7px;
+  cursor:pointer; opacity:.4; pointer-events:none; transition:.2s;
+}
+.quiz-next.ready{opacity:1; pointer-events:auto;}
+.quiz-next:hover{background:var(--stamp-red-bright);}
+.quiz-score{text-align:center; padding:20px 0 6px;}
+.quiz-score .num{font-family:var(--font-stamp); font-size:48px; color:var(--ink);}
+.quiz-restart{margin-top:14px; font-family:var(--font-ui); font-weight:700; font-size:13px; background:var(--night); color:var(--off-white); border:none; padding:11px 20px; border-radius:7px; cursor:pointer;}
+.quiz-filter{display:flex; gap:8px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;}
+.quiz-filter button{font-family:var(--font-ui); font-weight:600; font-size:12.5px; background:var(--night-2); border:1px solid var(--line); color:var(--muted); padding:8px 14px; border-radius:20px; cursor:pointer;}
+.quiz-filter button.active{background:var(--gold-bright); color:var(--night); border-color:var(--gold-bright);}
+
+/* ---------- VIDEO EMBEDS & RESOURCE LINKS ---------- */
+.watch-block{margin-top:16px; padding-top:16px; border-top:1px dashed var(--line);}
+.watch-label{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+.video-row{display:flex; gap:14px; flex-wrap:wrap;}
+.video-embed{
+  position:relative; width:260px; max-width:100%; aspect-ratio:16/9;
+  border-radius:8px; overflow:hidden; background:#000; cursor:pointer; flex:none;
+  border:1px solid var(--line);
+}
+.video-embed img{width:100%; height:100%; object-fit:cover; display:block; opacity:.75;}
+.video-embed iframe{width:100%; height:100%; border:0; display:block;}
+.video-embed .play{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.video-embed .play span{
+  width:46px; height:46px; border-radius:50%;
+  background:rgba(200,60,44,.92);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:16px;
+}
+.video-embed .cap{
+  position:absolute; left:0; right:0; bottom:0;
+  background:linear-gradient(transparent, rgba(0,0,0,.85));
+  color:#fff; font-family:var(--font-ui); font-size:11.5px; font-weight:600;
+  padding:16px 10px 8px; pointer-events:none; line-height:1.3;
+}
+.resource-links{margin-top:12px;}
+.resource-links a{
+  display:block; font-family:var(--font-ui); font-size:13px; color:var(--off-white);
+  text-decoration:none; padding:8px 0; border-bottom:1px dotted var(--line);
+}
+.resource-links a:hover{color:var(--gold-bright);}
+.resource-links a::before{content:"→ "; color:var(--gold-bright);}
+.resource-links a .src{display:block; font-family:var(--font-mono); font-size:10.5px; color:var(--muted); margin-top:2px;}
+
+/* ---------- GRAPHIC ORGANISERS ---------- */
+.organizer{
+  background:var(--paper); color:var(--ink); border-radius:10px; padding:20px;
+  margin:18px 0; overflow-x:auto;
+}
+.organizer .lbl{font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#6b5b33; margin-bottom:10px;}
+.organizer svg{display:block; margin:0 auto; max-width:100%; height:auto;}
+
+/* ---------- SOURCES TAB ---------- */
+.sources-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:14px;}
+.paper-card{
+  background:var(--paper); color:var(--ink); border-radius:8px; padding:18px 20px;
+  border-left:5px solid var(--stamp-red);
+}
+.paper-card .tag{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#6b5b33;}
+.paper-card h4{margin:6px 0 8px; font-family:var(--font-ui); font-size:16px;}
+.paper-card p{font-family:var(--font-body); font-size:13.5px; margin:0 0 12px; color:#3d3626;}
+.paper-card a.dl{
+  display:inline-block; font-family:var(--font-ui); font-weight:700; font-size:12.5px;
+  background:var(--ink); color:var(--paper); padding:8px 14px; border-radius:6px; text-decoration:none;
+}
+.video-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
+.video-grid-card{background:var(--night-2); border:1px solid var(--line); border-radius:10px; padding:14px;}
+.video-grid-card h5{margin:10px 0 2px; font-family:var(--font-ui); font-size:13.5px; color:var(--off-white);}
+.video-grid-card .topic{font-family:var(--font-mono); font-size:10.5px; color:var(--gold-bright); text-transform:uppercase; letter-spacing:.06em;}
+
+footer{
+  text-align:center; padding:34px 20px 50px; color:var(--muted);
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.04em;
+  border-top:1px dashed var(--line); margin-top:60px;
+}
+
+@media(max-width:640px){
+  header.topbar{padding:12px 14px;}
+  nav.tabs button{padding:8px 10px; font-size:12px;}
+  .hero{padding:44px 0 20px;}
+  .era-panel{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>CASE FILE № 2261<small>Humanities · Social Studies &amp; History · O-Level 2026</small></div>
+  <nav class="tabs">
+    <button data-tab="overview" class="active">Briefing</button>
+    <button data-tab="ss">Social Studies</button>
+    <button data-tab="history">History</button>
+    <button data-tab="sources">Sources</button>
+    <button data-tab="quiz">Interrogation Room</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ======================= OVERVIEW ======================= -->
+  <section id="overview" class="tab-panel active">
+    <div class="hero">
+      <div class="eyebrow">Agent: Joshua &nbsp;·&nbsp; Assignment: O-Level Humanities &nbsp;·&nbsp; Status: In Progress</div>
+      <h1>Two papers.<br>Six issues.<br><span>One dossier.</span></h1>
+      <p class="lede">Everything you need for Combined Humanities — Social Studies and History — organised the way an investigator would want it: cases, sources, and the questions examiners actually ask. Open a folder below to start.</p>
+
+      <div class="folder-row">
+        <div class="folder-card" onclick="goTab('ss')">
+          <div class="tag">Paper 1</div>
+          <h3>Social Studies</h3>
+          <p>3 Issues — Citizenship &amp; Governance, Diversity, Globalisation. Source case study + structured questions.</p>
+          <div class="meta"><span>50 marks</span><span>1h 45m</span><span>50%</span></div>
+        </div>
+        <div class="folder-card" onclick="goTab('history')">
+          <div class="tag">Paper 2</div>
+          <h3>History</h3>
+          <p>The Making of the 20th Century Modern World, 1910s–1991. Source case study + essays.</p>
+          <div class="meta"><span>50 marks</span><span>1h 50m</span><span>50%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>The briefing sheet</h2>
+      <p>How each paper is actually scored — read this once and the rest of your revision makes a lot more sense.</p>
+    </div>
+
+    <div class="brief-grid">
+      <div class="brief-card">
+        <h4>Social Studies — Paper Structure</h4>
+        <ul>
+          <li><b>Section A (35m):</b> 1 source case study, any of the 3 Issues, Q1–4 on single sources (25m) + Q5 multi-source (10m)</li>
+          <li><b>Section B (15m):</b> 2 structured questions on a <i>different</i> Issue — Q6 (7m, reasoned argument) + Q7 (8m, judgement/balanced conclusion)</li>
+        </ul>
+      </div>
+      <div class="brief-card">
+        <h4>Social Studies — AO Weighting</h4>
+        <div class="ao-bar-wrap">
+          <div class="ao-bar-label"><span>AO1+AO2 — Sources</span><span>35%</span></div>
+          <div class="ao-bar"><div style="width:70%"></div></div>
+          <div class="ao-bar-label"><span>AO1+AO3 — Explanation</span><span>15%</span></div>
+          <div class="ao-bar"><div style="width:30%"></div></div>
+        </div>
+      </div>
+      <div class="brief-card">
+        <h4>History — Paper Structure</h4>
+        <ul>
+          <li><b>Section A (30m):</b> source case study, max 6 sources, ONLY on starred (*) topics — Q1(a)–(e)</li>
+          <li><b>Section B (20m):</b> answer 2 of 3 essays (10m each), any topic except the one used in Section A that year</li>
+        </ul>
+      </div>
+      <div class="brief-card">
+        <h4>History — AO Weighting</h4>
+        <div class="ao-bar-wrap">
+          <div class="ao-bar-label"><span>AO1+AO3 — Sources</span><span>30%</span></div>
+          <div class="ao-bar"><div style="width:60%"></div></div>
+          <div class="ao-bar-label"><span>AO1+AO2 — Essays</span><span>20%</span></div>
+          <div class="ao-bar"><div style="width:40%"></div></div>
+        </div>
+      </div>
+      <div class="brief-card">
+        <div class="big">5</div>
+        <div class="sub">Topics carry the <span class="stamp" style="transform:none; padding:1px 6px; font-size:9px;">★ Exam Focus</span> star in History — these are the ONLY topics that can appear as the Section A source case study. Prioritise them first.</div>
+      </div>
+      <div class="brief-card">
+        <div class="big">LORMS</div>
+        <div class="sub">Both papers use a "Levels of Response Marking Scheme" — you're marked on the <i>quality and depth</i> of your explanation, not just correct facts. Always explain the "why", not just the "what".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SOCIAL STUDIES ======================= -->
+  <section id="ss" class="tab-panel">
+    <div class="section-head">
+      <h2>Social Studies — 3 Issue Dossiers</h2>
+      <p>Tap an issue to open the file. Each one covers its Key Understandings, Concepts, and Guiding Questions straight from the syllabus.</p>
+    </div>
+
+    <div class="organizer">
+      <div class="lbl">Graphic Organiser — The Big Picture</div>
+      <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="360" cy="150" r="62" fill="#1c1a17"/>
+        <text x="360" y="145" text-anchor="middle" fill="#f1e7cd" font-family="Special Elite, monospace" font-size="13">INFORMED,</text>
+        <text x="360" y="162" text-anchor="middle" fill="#f1e7cd" font-family="Special Elite, monospace" font-size="13">CONCERNED &amp;</text>
+        <text x="360" y="179" text-anchor="middle" fill="#f1e7cd" font-family="Special Elite, monospace" font-size="13">PARTICIPATIVE</text>
+
+        <line x1="360" y1="88" x2="150" y2="70" stroke="#c6953a" stroke-width="2"/>
+        <line x1="360" y1="150" x2="90" y2="150" stroke="#a83a2c" stroke-width="2"/>
+        <line x1="360" y1="212" x2="150" y2="230" stroke="#3f7a72" stroke-width="2"/>
+
+        <line x1="360" y1="88" x2="600" y2="70" stroke="#c6953a" stroke-width="2" opacity="0"/>
+
+        <g>
+          <rect x="20" y="42" width="200" height="56" rx="8" fill="#f1e7cd" stroke="#c6953a" stroke-width="2"/>
+          <text x="120" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#211c16">Issue 1</text>
+          <text x="120" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#3d3626">Citizenship &amp; Governance</text>
+        </g>
+        <g>
+          <rect x="10" y="122" width="200" height="56" rx="8" fill="#f1e7cd" stroke="#a83a2c" stroke-width="2"/>
+          <text x="110" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#211c16">Issue 2</text>
+          <text x="110" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#3d3626">Living in a Diverse Society</text>
+        </g>
+        <g>
+          <rect x="20" y="202" width="200" height="56" rx="8" fill="#f1e7cd" stroke="#3f7a72" stroke-width="2"/>
+          <text x="120" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#211c16">Issue 3</text>
+          <text x="120" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#3d3626">Being Part of a Globalised World</text>
+        </g>
+
+        <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#665c3f">Every Section A case study</text>
+        <text x="490" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#665c3f">can be set on ANY of these 3</text>
+        <text x="490" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#665c3f">— Section B is always a</text>
+        <text x="490" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#665c3f">DIFFERENT issue.</text>
+      </svg>
+    </div>
+
+    <div class="issue-list" id="issueList"></div>
+  </section>
+
+  <!-- ======================= HISTORY ======================= -->
+  <section id="history" class="tab-panel">
+    <div class="section-head">
+      <h2>History — The 20th Century Modern World, 1910s–1991</h2>
+      <p>Click along the timeline. <span class="stamp" style="transform:none; padding:1px 6px; font-size:9px;">★</span> marks topics eligible for the Section A source case study — everything else can only appear as a Section B essay.</p>
+    </div>
+
+    <div class="timeline-rail"></div>
+    <div class="timeline-nav" id="timelineNav"></div>
+    <div id="eraPanels"></div>
+  </section>
+
+  <!-- ======================= SOURCES ======================= -->
+  <section id="sources" class="tab-panel">
+    <div class="section-head">
+      <h2>Sources &amp; Evidence Locker</h2>
+      <p>Official specimen papers, short videos worth watching, and deeper-reading links — organised so you don't have to go hunting.</p>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:10px;">Official specimen papers (SEAB)</div>
+    <div class="sources-grid">
+      <div class="paper-card">
+        <div class="tag">Paper 1 · Social Studies</div>
+        <h4>2261 Social Studies Specimen Paper</h4>
+        <p>The official SEAB specimen paper — a full Section A source case study and Section B structured questions in the real exam format.</p>
+        <a class="dl" href="https://www.seab.gov.sg/files/O%20Lvl%20Syllabus%20Sch%20Cddts/2025/2261_y24_sp_1.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+      </div>
+      <div class="paper-card">
+        <div class="tag">Paper 2 · History</div>
+        <h4>2261 History Specimen Paper</h4>
+        <p>The official SEAB specimen paper covering the source case study and essay questions on the 20th Century Modern World.</p>
+        <a class="dl" href="https://www.seab.gov.sg/files/O%20Lvl%20Syllabus%20Sch%20Cddts/2025/2261_y24_sp_2.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin:30px 0 10px;">Video library</div>
+    <div class="video-grid" id="videoLibrary"></div>
+
+    <div class="eyebrow" style="margin:30px 0 10px;">Further reading</div>
+    <div class="resource-links" id="readingLibrary" style="max-width:640px;"></div>
+  </section>
+
+  <!-- ======================= QUIZ ======================= -->
+  <section id="quiz" class="tab-panel">
+    <div class="section-head" style="text-align:center;">
+      <h2>The Interrogation Room</h2>
+      <p style="margin-left:auto;margin-right:auto;">Quick self-checks. No lengthy notes — just answer, get instant feedback, move on.</p>
+    </div>
+
+    <div class="quiz-filter" id="quizFilter"></div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-card" id="quizCard"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  BUILT FOR JOSHUA · O-LEVEL 2026 · SYLLABUS 2261 · KEEP CALM AND CITE YOUR SOURCES
+</footer>
+
+<script>
+/* ================= TAB SWITCHING ================= */
+function goTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`nav.tabs button[data-tab="${id}"]`).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click', ()=>goTab(b.dataset.tab));
+});
+
+/* ================= VIDEO + READING HELPERS ================= */
+function videoRowHTML(videos){
+  if(!videos || !videos.length) return '';
+  return `
+    <div class="watch-block">
+      <div class="watch-label">▶ Watch</div>
+      <div class="video-row">
+        ${videos.map(v=>`
+          <div class="video-embed" data-yt="${v.id}">
+            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+            <div class="play"><span>▶</span></div>
+            <div class="cap">${v.title}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+function readingHTML(reading){
+  if(!reading || !reading.length) return '';
+  return `
+    <div class="resource-links">
+      ${reading.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${r.title}<span class="src">${r.src}</span></a>`).join('')}
+    </div>`;
+}
+document.addEventListener('click', (e)=>{
+  const box = e.target.closest('.video-embed');
+  if(!box || box.querySelector('iframe')) return;
+  const id = box.dataset.yt;
+  box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+});
+
+/* ================= SOCIAL STUDIES DATA ================= */
+const issues = [
+  {
+    num:1,
+    title:"Exploring Citizenship and Governance",
+    inquiry:"Working for the good of society — whose responsibility is it?",
+    understandings:[
+      "Citizenship is varied and complex.",
+      "Government is a political institution with important functions and roles to govern.",
+      "Different groups in society have differing needs, interests and priorities, and experience unequal sharing of costs — trade-offs are often needed.",
+      "Citizens and government can play complementary roles in working for the good of society."
+    ],
+    concepts:["Citizenship","Governance","Trade-offs"],
+    reading:[{title:"MOE O-Level Social Studies — Exploring Citizenship and Governance", src:"sites.google.com (MOE)", url:"https://sites.google.com/a/moe.edu.sg/olevelsocialstudies/1-exploring-citizenship-and-governance"}],
+    guiding:[
+      {q:"1. What does citizenship mean to me?", a:["Legal status — rights and obligations of citizens","A sense of identity","Shared values","Civic participation — participating in public affairs as individuals and community groups"]},
+      {q:"2. What are the functions and roles of government?", a:["<u>Functions:</u> makes and passes laws · implements and enforces laws · interprets and applies laws","<u>Roles:</u> maintains law and order · ensures economic and social well-being · promotes and protects national interests"]},
+      {q:"3. How do we decide what is good for society?", a:["<u>Challenges:</u> differing needs/interests · differing priorities · unequal sharing of costs","<u>Managing trade-offs</u> is central to governance","<u>Principles shaping governance:</u> good leadership · anticipating change and staying relevant · a stake for everyone, opportunities for all · practising meritocracy"]},
+      {q:"4. How can we work together for the good of society?", a:["Addressing the needs of society","Influencing decision-making in public affairs","Strengthening citizens' sense of belonging"]}
+    ]
+  },
+  {
+    num:2,
+    title:"Living in a Diverse Society",
+    inquiry:"Is harmony achievable?",
+    understandings:[
+      "Identities are diverse and complex.",
+      "Living harmoniously means respecting our differences AND appreciating what we share in common.",
+      "People respond to diversity in a variety of ways to achieve harmony."
+    ],
+    concepts:["Identity","Diversity","Harmony"],
+    reading:[{title:"Humanities Explorer — O-Level Social Studies overview", src:"humanitiesexplorer.com.sg", url:"https://humanitiesexplorer.com.sg/course/o-level-social-studies/"}],
+    guiding:[
+      {q:"1. What factors shape identity and contribute to a diverse society?", a:["Race and ethnicity","Religion","Socio-economic status","Nationality"]},
+      {q:"2. What are the experiences and effects of living in a diverse society?", a:["Cultural exchange and appreciation","Exchange of knowledge and skills","Stereotypes, prejudice and discrimination","Competition for resources"]},
+      {q:"3. How can we respond to diversity in society?", a:[
+        "<u>Socio-cultural diversity:</u> responses of citizens (individuals/community groups) vs responses of government — assimilationist policy (and its tensions) vs integration policy (and its tensions)",
+        "<u>Socio-economic diversity:</u> responses of citizens vs government — a government-financed approach (and its challenges) vs a shared responsibility approach (and its challenges)"
+      ]}
+    ]
+  },
+  {
+    num:3,
+    title:"Being Part of a Globalised World",
+    inquiry:"How can we respond to globalisation?",
+    understandings:[
+      "Globalisation shapes the interconnections and interdependence among countries and people.",
+      "Globalisation creates impacts in the economy, culture and security.",
+      "The impacts of globalisation result in differing responses from countries and people."
+    ],
+    concepts:["Globalisation","Interconnectedness","Interdependence"],
+    videos:[{id:"dD_vyptah-g", title:"What is globalisation? — BBC Bitesize"}],
+    guiding:[
+      {q:"1. What factors contribute to globalisation?", a:["Technological advancements — developments in transportation, developments in digital technology","Growth of Multinational Corporations (MNCs)"]},
+      {q:"2. How can we respond to the economic impacts of globalisation?", a:["<u>Impacts:</u> economic growth vs economic vulnerability (countries) · employment opportunities vs challenges (individuals)","<u>Responses:</u> government support · individuals acquiring knowledge and skills"]},
+      {q:"3. How can we respond to the cultural impacts of globalisation?", a:["<u>Impacts:</u> spread of culture vs dilution of culture","<u>Responses:</u> varying degrees of acceptance and rejection"]},
+      {q:"4. How can we respond to the security impacts of globalisation?", a:["<u>Impacts:</u> transnational terrorism · cyber threats","<u>Responses:</u> vigilance by individuals · security measures by governments · cooperation among countries"]}
+    ]
+  }
+];
+
+const issueList = document.getElementById('issueList');
+issues.forEach((iss,idx)=>{
+  const div = document.createElement('div');
+  div.className = 'issue';
+  div.innerHTML = `
+    <div class="issue-head" onclick="this.parentElement.classList.toggle('open')">
+      <div class="issue-num">${iss.num}</div>
+      <div class="issue-title">
+        <h3>${iss.title}</h3>
+        <div class="inquiry">"${iss.inquiry}"</div>
+      </div>
+      <div class="chevron">⌄</div>
+    </div>
+    <div class="issue-body"><div class="issue-body-inner">
+      <div class="key-understandings">
+        <div class="lbl">Key Understandings</div>
+        <ul>${iss.understandings.map(u=>`<li>${u}</li>`).join('')}</ul>
+      </div>
+      <div class="concepts-row">
+        <div class="lbl">Concepts to know</div>
+        ${iss.concepts.map(c=>`<span class="badge gold">${c}</span>`).join('')}
+      </div>
+      <div class="gq">
+        ${iss.guiding.map((g,i)=>`
+          <div class="gq-item">
+            <div class="gq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span class="qtext">${g.q}</span><span class="gq-plus">+</span>
+            </div>
+            <div class="gq-a"><div class="gq-a-inner"><ul>${g.a.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+          </div>
+        `).join('')}
+      </div>
+      ${videoRowHTML(iss.videos)}
+      ${readingHTML(iss.reading)}
+    </div></div>
+  `;
+  issueList.appendChild(div);
+});
+
+/* ================= GRAPHIC ORGANISERS (SVG) ================= */
+const wwiiOrganizerSVG = `
+<div class="organizer">
+  <div class="lbl">Graphic Organiser — The Road to War in Europe</div>
+  <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a83a2c"/></marker>
+    </defs>
+    ${["League fails|(disarmament,|Abyssinia 1935)","Saar (1935) &|Rhineland (1936)","Anschluss with|Austria (1938)","Munich Agreement &|Czechoslovakia (1938–39)","Nazi–Soviet Pact &|invasion of Poland (1939)"].map((t,i)=>{
+      const x = 15 + i*150;
+      const lines = t.split("|");
+      return `<g>
+        <rect x="${x}" y="30" width="130" height="90" rx="8" fill="#f1e7cd" stroke="#a83a2c" stroke-width="2"/>
+        ${lines.map((l,li)=>`<text x="${x+65}" y="${58+li*16}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#211c16">${l}</text>`).join('')}
+        ${i<4 ? `<line x1="${x+130}" y1="75" x2="${x+150}" y2="75" stroke="#a83a2c" stroke-width="2" marker-end="url(#arrow1)"/>` : ''}
+      </g>`;
+    }).join('')}
+    <text x="380" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#665c3f">Each step tested Britain &amp; France's policy of appeasement — until Poland made war unavoidable.</text>
+  </svg>
+</div>`;
+
+const coldwarOrganizerSVG = `
+<div class="organizer">
+  <div class="lbl">Graphic Organiser — Two Blocs, One Rivalry</div>
+  <svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+    <text x="185" y="26" text-anchor="middle" font-family="Special Elite, monospace" font-size="15" fill="#211c16">USA</text>
+    <text x="515" y="26" text-anchor="middle" font-family="Special Elite, monospace" font-size="15" fill="#211c16">USSR</text>
+    <rect x="30" y="38" width="310" height="150" rx="8" fill="#f1e7cd" stroke="#c6953a" stroke-width="2"/>
+    <rect x="360" y="38" width="310" height="150" rx="8" fill="#f1e7cd" stroke="#a83a2c" stroke-width="2"/>
+    ${[
+      ["Capitalist economy","Command economy"],
+      ["Democracy","Communist one-party rule"],
+      ["Containment policy","Expansion of communist bloc"],
+      ["NATO alliance","Warsaw Pact alliance"],
+      ["Marshall Plan (aid)","Sino-Soviet Alliance"]
+    ].map((pair,i)=>`
+      <text x="185" y="${68+i*24}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#211c16">${pair[0]}</text>
+      <text x="515" y="${68+i*24}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#211c16">${pair[1]}</text>
+    `).join('')}
+    <circle cx="350" cy="113" r="20" fill="#211c16"/>
+    <text x="350" y="118" text-anchor="middle" font-family="Special Elite, monospace" font-size="10" fill="#f1e7cd">VS</text>
+  </svg>
+</div>`;
+
+/* ================= HISTORY DATA ================= */
+const eras = [
+  {
+    id:"wwi", year:"1919–1920s", starred:true, title:"After World War I",
+    focus:"Aims and terms of the Paris Peace Conference and its immediate impact on Europe in the 1920s.",
+    subtopics:[
+      {h:"Treaty of Versailles & its impact on Germany ★", pts:["War Guilt Clause","Reparations","Demilitarisation","Territorial reductions"]},
+      {h:"Re-drawing national boundaries", pts:["Breakdown of old empires","Principle of self-determination — creation of new nation-states"]},
+      {h:"Attempts at collective security in the 1920s", pts:["Successes and failures of the League of Nations at peacekeeping"]}
+    ],
+    outcomes:"Assess the impact of post-war peace settlements on Europe. Assess the attempts at collective security in the 1920s and their outcomes.",
+    concepts:["Collective security","Self-determination","Balance of power"],
+    videos:[{id:"5PFZ1cO01PQ", title:"Treaty of Versailles Explained — End of WWI, 1919"}],
+    reading:[{title:"Khan Academy — The Treaty of Versailles", src:"khanacademy.org", url:"https://www.khanacademy.org/humanities/ap-us-history/period-7/apush-world-war-i-military-and-diplomacy-lesson/a/the-treaty-of-versailles"}]
+  },
+  {
+    id:"nazi", year:"1920s–1930s", starred:true, title:"Rise of Authoritarian Regimes — Nazi Germany",
+    focus:"Circumstances leading to the rise and consolidation of authoritarian rule in Germany.",
+    subtopics:[
+      {h:"Rise of Hitler & the Nazi Party", pts:["Weaknesses of the Weimar government — flawed constitution, unpopular decisions","Appeal of Hitler and the Nazi Party — his personal role; propaganda, force and elections as methods","Economic challenges — inflation, unemployment, the Great Depression"]},
+      {h:"Consolidation of Nazi rule", pts:["Establishment of Hitler's dictatorship and one-party rule","Economic policies — re-employment, improved working conditions, move to a war economy","Social policies — German nationalism, persecution of ethnic/minority groups, control of and responses by German society"]}
+    ],
+    outcomes:"Examine the rise of authoritarian regimes and evaluate their impact on political, economic and social contexts. Evaluate the roles of key players in establishing authoritarian rule.",
+    concepts:["Communism","Nationalism","Authoritarianism","Militarism","Parliamentary rule"],
+    videos:[{id:"jFICRFKtAc4", title:"How did Hitler rise to power? — TED-Ed"}],
+    reading:[{title:"Khan Academy — Initial rise of Hitler and the Nazis", src:"khanacademy.org", url:"https://www.khanacademy.org/humanities/world-history/euro-hist/hitler-nazis/v/initial-rise-of-hitler-and-the-nazis"}]
+  },
+  {
+    id:"japan", year:"1920s–1930s", starred:false, title:"Rise of Authoritarian Regimes — Militarist Japan",
+    focus:"Circumstances leading to the rise and establishment of an authoritarian regime in Japan.",
+    subtopics:[
+      {h:"Rise of the militarists", pts:["Weaknesses of the democratic government","Economic challenges — inflation, unemployment, landlord-tenant disputes, the Great Depression","Appeal of the ultranationalist faction — military successes, political assassinations"]},
+      {h:"Increased militarist influence from the 1930s", pts:["Consolidation of military power in government","Economic policies — increased government control over industry, economic revitalisation campaigns","Social policies — militarisation of education, control of labour unions"]}
+    ],
+    outcomes:"Compare Japan's path to authoritarianism with Germany's — similar economic pressures, different institutions (military faction vs a single party/leader).",
+    concepts:["Militarism","Ultranationalism","Authoritarianism"],
+    reading:[{title:"MOE Sec 4/5 History — Case Study of Militarist Japan", src:"sites.google.com (MOE)", url:"https://sites.google.com/moe.edu.sg/sec45history/content-sec-3-4/chapter-3-case-study-of-militarist-japan"}]
+  },
+  {
+    id:"wwii", year:"1930s–1945", starred:true, title:"War in Europe & the Asia-Pacific",
+    focus:"Key developments leading to the outbreak of World War II, and the reasons for its end. (★ Europe outbreak only is source-eligible.)",
+    subtopics:[
+      {h:"Outbreak in Europe ★", pts:["League of Nations ineffectiveness — failure at disarmament, the Abyssinian Crisis (1935)","Germany's aggressive foreign policy — Saar plebiscite (1935), remilitarisation of the Rhineland (1936), Anschluss with Austria (1938), the Munich Agreement & invasion of Czechoslovakia (1938–39), Nazi–Soviet Non-Aggression Pact & invasion of Poland (1939)","The policy of appeasement"]},
+      {h:"Outbreak in the Asia-Pacific", pts:["League of Nations ineffectiveness","Worsening US–Japan relations","Japan's expansionist foreign policy — aggression towards China from 1937, the Greater East Asia Co-Prosperity Sphere, bombing of Pearl Harbour (1941)"]},
+      {h:"Reasons for the end of World War II", pts:["Strengths of the Allies — American entry (resources, manpower), Allied strategies (D-Day, island hopping, the atomic bomb), role of the Soviet Union","Military weaknesses of Germany (ineffective command structure, war on two fronts) and Japan (overextension, inability to access raw materials)"]}
+    ],
+    outcomes:"Evaluate the reasons for the outbreak of WWII in Europe and the Asia-Pacific, and the roles played by individuals and groups. Assess the reasons for the end of WWII.",
+    concepts:["Appeasement","Theatres of war","Alliances","Expansionism","Militarism","Conflict"],
+    organizer:"wwii",
+    reading:[
+      {title:"Imperial War Museums — Why did Japan attack Pearl Harbor?", src:"iwm.org.uk", url:"https://www.iwm.org.uk/history/why-did-japan-attack-pearl-harbor"},
+      {title:"National WWII Museum — The Path to Pearl Harbor", src:"nationalww2museum.org", url:"https://www.nationalww2museum.org/war/articles/path-pearl-harbor"}
+    ]
+  },
+  {
+    id:"coldwar", year:"1945–1975", starred:true, title:"The Cold War",
+    focus:"Origins of the Cold War in Europe, and its extension outside Europe through the Korean and Vietnam Wars.",
+    subtopics:[
+      {h:"Origins & development in Europe ★", pts:["End of WWII and its impact on Europe — post-war circumstances, emergence of the USA and USSR as superpowers","Growing mistrust — differing ideology, breakdown of wartime alliances, division of Europe","Intensification of rivalry — American containment policy (political, economic, military) and Soviet responses"]},
+      {h:"Korean War, 1950–1953 ★", pts:["Post-WWII developments — occupation, partition, border clashes","Emergence of Communist China — expansion of the communist bloc, Sino-Soviet Alliance","Outbreak — role of North Korea, South Korea, USA, UN, China and USSR","The Korean Armistice Agreement and its immediate aftermath — demilitarised zone, impact on US policy in Asia, NATO–Warsaw Pact tension"]},
+      {h:"Vietnam War, 1954–1975", pts:["Key developments in North/South Vietnam in the 1950s — partition (1954), consolidation of communist control in the North, instability in the South (discontent over the Geneva Accords, failed 1956 elections, unpopularity of Ngo Dinh Diem)","Escalation of tensions — role of North Vietnam, South Vietnam, USA, USSR and China","End of the war and its aftermath — reunification of Vietnam, beginning of détente"]}
+    ],
+    outcomes:"Assess the impact of superpower rivalry after WWII, and of Communist China's emergence, on Cold War tensions. Assess the reasons for and impact of the Korean and Vietnam Wars.",
+    concepts:["Cold War","Bipolarity","Containment","Communism","Command economy","Democracy","Capitalist economy","Superpower rivalry","Proxy war","Civil War"],
+    organizer:"coldwar",
+    videos:[
+      {id:"slOWI43vLHQ", title:"Cold War Crash Course for Students"},
+      {id:"jvxsfK92tPc", title:"The Korean War Explained in 60 Seconds"},
+      {id:"chlP3p4cTwg", title:"The Vietnam War for Kids"}
+    ],
+    reading:[{title:"Khan Academy — Korean War overview", src:"khanacademy.org", url:"https://www.khanacademy.org/humanities/world-history/euro-hist/cold-war/v/korean-war-overview"}]
+  },
+  {
+    id:"endcw", year:"1960s–1991", starred:false, title:"End of the Cold War",
+    focus:"The decline of the USSR and the reasons for the end of the Cold War.",
+    subtopics:[
+      {h:"Decline of the USSR", pts:["Ineffectiveness of the Soviet command economy — structural weaknesses and their effect on living standards","External economic burdens — increased military spending, resistance within the communist bloc, commitment to the Warsaw Pact","Escalation of US–USSR tensions in the 1980s — US economic strength, re-intensified arms race"]},
+      {h:"Gorbachev's reforms and their impact", pts:["Failure to revive the Soviet economy","Loss of confidence in the Soviet government","Collapse of the Eastern European bloc","Disintegration of the USSR"]}
+    ],
+    outcomes:"Assess the reasons that led to the decline of the USSR. Evaluate the reasons for the end of the Cold War.",
+    concepts:["Détente","Arms race","Diplomacy","Glasnost","Perestroika","Reform"],
+    reading:[{title:"Britannica — How Gorbachev Helped End the Cold War", src:"britannica.com", url:"https://www.britannica.com/video/efforts-Mikhail-Gorbachev-Soviet-Union/-196729"}]
+  }
+];
+
+const timelineNav = document.getElementById('timelineNav');
+const eraPanels = document.getElementById('eraPanels');
+
+eras.forEach((era,idx)=>{
+  const btn = document.createElement('button');
+  btn.className = 'era-btn' + (idx===0 ? ' active':'');
+  btn.dataset.era = era.id;
+  btn.innerHTML = `<span class="yr">${era.year}</span>${era.title.split('—')[0].trim()}${era.starred ? '<span class="star">★</span>':''}`;
+  btn.addEventListener('click', ()=>showEra(era.id));
+  timelineNav.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'era-panel' + (idx===0 ? ' active':'');
+  panel.id = 'era-'+era.id;
+  panel.innerHTML = `
+    <div class="era-panel-head">
+      <div>
+        <h3>${era.title}</h3>
+        <div class="focus">${era.focus}</div>
+      </div>
+      ${era.starred ? '<div class="stamp">★ Exam Focus — Source Case Study Topic</div>' : '<div class="badge">Essay-only topic</div>'}
+    </div>
+    ${era.subtopics.map(st=>`
+      <div class="subtopic">
+        <div class="subtopic-head"><h4>${st.h}</h4></div>
+        <ul>${st.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+    `).join('')}
+    ${era.organizer==="wwii" ? wwiiOrganizerSVG : ''}
+    ${era.organizer==="coldwar" ? coldwarOrganizerSVG : ''}
+    <div class="outcomes"><b>Exam skill to practise</b>${era.outcomes}</div>
+    <div class="concepts-row" style="margin-top:16px;">
+      <div class="lbl">Concepts to know</div>
+      ${era.concepts.map(c=>`<span class="badge red">${c}</span>`).join('')}
+    </div>
+    ${videoRowHTML(era.videos)}
+    ${readingHTML(era.reading)}
+  `;
+  eraPanels.appendChild(panel);
+});
+
+function showEra(id){
+  document.querySelectorAll('.era-btn').forEach(b=>b.classList.toggle('active', b.dataset.era===id));
+  document.querySelectorAll('.era-panel').forEach(p=>p.classList.toggle('active', p.id==='era-'+id));
+}
+
+/* ================= SOURCES TAB: VIDEO + READING LIBRARY ================= */
+const videoLibrary = document.getElementById('videoLibrary');
+const readingLibrary = document.getElementById('readingLibrary');
+
+const allVideoEntries = [
+  ...issues.flatMap(i => (i.videos||[]).map(v => ({...v, topic:"Social Studies", context:i.title}))),
+  ...eras.flatMap(e => (e.videos||[]).map(v => ({...v, topic:"History", context:e.title})))
+];
+allVideoEntries.forEach(v=>{
+  const card = document.createElement('div');
+  card.className = 'video-grid-card';
+  card.innerHTML = `
+    <div class="video-embed" data-yt="${v.id}">
+      <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+      <div class="play"><span>▶</span></div>
+    </div>
+    <div class="topic">${v.topic} · ${v.context.split('—')[0].trim()}</div>
+    <h5>${v.title}</h5>
+  `;
+  videoLibrary.appendChild(card);
+});
+
+const allReadingEntries = [
+  ...issues.flatMap(i => (i.reading||[]).map(r => ({...r, context:i.title}))),
+  ...eras.flatMap(e => (e.reading||[]).map(r => ({...r, context:e.title})))
+];
+readingLibrary.innerHTML = allReadingEntries.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${r.title}<span class="src">${r.src} · re: ${r.context.split('—')[0].trim()}</span></a>`).join('');
+
+/* ================= QUIZ DATA ================= */
+const quizData = [
+  // Social Studies
+  {subject:"ss", q:"Which concept refers to giving up something in order to gain something else, often used when government decides what's good for society?", opts:["Meritocracy","Trade-offs","Self-determination","Containment"], answer:1, explain:"Managing trade-offs is central to Issue 1 — different groups have differing needs, and government must balance these."},
+  {subject:"ss", q:"Which is NOT one of the three Issues in the Social Studies syllabus?", opts:["Exploring Citizenship and Governance","Living in a Diverse Society","Being Part of a Globalised World","Understanding the Cold War"], answer:3, explain:"The Cold War is a History topic, not a Social Studies Issue."},
+  {subject:"ss", q:"A government policy that pushes minority groups to adopt the majority culture is called:", opts:["Integration policy","Assimilationist policy","Containment policy","Meritocratic policy"], answer:1, explain:"Assimilationist policy (vs integration policy) is one government response to socio-cultural diversity, each with its own tensions."},
+  {subject:"ss", q:"Cyber threats and transnational terrorism are examples of globalisation's impact on:", opts:["The economy","Culture","Security","Governance"], answer:2, explain:"Security is one of the three areas of globalisation impact, alongside economy and culture."},
+  {subject:"ss", q:"In the Social Studies paper, Section A (the source case study) is worth how many marks?", opts:["15","25","35","50"], answer:2, explain:"Section A is 35 marks (Q1–4 = 25m on single sources, Q5 = 10m on multiple sources)."},
+  {subject:"ss", q:"AO2 in Social Studies mainly tests candidates' ability to:", opts:["Recall dates and events","Interpret and evaluate sources","Write a five-paragraph essay","Memorise definitions"], answer:1, explain:"AO2 — Interpreting and Evaluating Sources/Given Information — covers skills like drawing inferences and detecting bias."},
+
+  // History
+  {subject:"hist", q:"Which clause of the Treaty of Versailles forced Germany to accept blame for WWI?", opts:["Self-Determination Clause","War Guilt Clause","Reparations Clause","Demilitarisation Clause"], answer:1, explain:"The War Guilt Clause was one of several harsh terms alongside reparations, demilitarisation and territorial reductions."},
+  {subject:"hist", q:"Which event in 1938 saw Germany annex Austria?", opts:["The Munich Agreement","Anschluss","Remilitarisation of the Rhineland","The Saar Plebiscite"], answer:1, explain:"Anschluss (1938) was Germany's annexation of Austria — one step in its aggressive foreign policy before WWII."},
+  {subject:"hist", q:"What triggered the USA's direct entry into World War II in the Asia-Pacific?", opts:["The Munich Agreement","The Nazi–Soviet Pact","The bombing of Pearl Harbour (1941)","The Korean Armistice"], answer:2, explain:"Japan's bombing of Pearl Harbour in 1941 worsened US–Japan relations into direct conflict."},
+  {subject:"hist", q:"The Korean War (1950–53) is significant to Cold War history mainly because it:", opts:["Ended the Cold War","Extended the Cold War outside Europe","Was fought only by Korea and Japan","Led directly to the fall of the USSR"], answer:1, explain:"Korea (and later Vietnam) is a case study of the Cold War's extension beyond Europe, involving China, USSR and USA."},
+  {subject:"hist", q:"Which of these is a starred (★) source-based case study topic in History?", opts:["Militarist Japan","Vietnam War","Nazi Germany","Decline of the USSR"], answer:2, explain:"The 5 starred topics are: Paris Peace Conference terms, Nazi Germany, outbreak of WWII in Europe, Cold War origins in Europe, and the Korean War."},
+  {subject:"hist", q:"Gorbachev's reforms, associated with the concepts 'Glasnost' and 'Perestroika', ultimately led to:", opts:["A stronger Soviet command economy","The collapse of the Eastern European bloc and USSR disintegration","Germany's reunification with Austria","The start of the Korean War"], answer:1, explain:"Despite the reforms, the USSR failed to revive its economy, lost government confidence, and the Eastern bloc collapsed."},
+  {subject:"hist", q:"In the History paper, how many essay questions must candidates answer in Section B?", opts:["All 3","2 out of 3","1 out of 3","4 out of 5"], answer:1, explain:"Section B requires 2 out of 3 essay questions, each worth 10 marks, and cannot be on the same topic as Section A."},
+  {subject:"hist", q:"'Containment' as a term mainly describes:", opts:["Germany's foreign policy in the 1930s","America's Cold War strategy to stop the spread of communism","Japan's economic policy in the 1930s","The Treaty of Versailles' territorial terms"], answer:1, explain:"Containment was the USA's political, economic and military approach to limiting Soviet/communist expansion during the Cold War."},
+];
+
+let quizFilterState = "all";
+let quizOrder = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function buildQuizOrder(){
+  quizOrder = quizData
+    .map((q,i)=>({...q, idx:i}))
+    .filter(q => quizFilterState==="all" ? true : q.subject===quizFilterState);
+  quizIndex = 0;
+  quizScore = 0;
+}
+
+const quizFilterEl = document.getElementById('quizFilter');
+[["all","All Topics"],["ss","Social Studies"],["hist","History"]].forEach(([key,label])=>{
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.className = key==="all" ? "active" : "";
+  b.addEventListener('click', ()=>{
+    quizFilterEl.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    quizFilterState = key;
+    buildQuizOrder();
+    renderQuiz();
+  });
+  quizFilterEl.appendChild(b);
+});
+
+function renderQuiz(){
+  const card = document.getElementById('quizCard');
+  if(quizIndex >= quizOrder.length){
+    card.innerHTML = `
+      <div class="quiz-score">
+        <div class="eyebrow" style="color:#6b5b33;">Case closed</div>
+        <div class="num">${quizScore}/${quizOrder.length}</div>
+        <div style="font-family:var(--font-body); font-size:14.5px; margin-top:6px;">${quizScore===quizOrder.length ? "Full marks — you cracked the case." : "Review the topics you missed, then run it back."}</div>
+        <button class="quiz-restart" onclick="buildQuizOrder(); renderQuiz();">Restart</button>
+      </div>`;
+    return;
+  }
+  const item = quizOrder[quizIndex];
+  quizAnswered = false;
+  card.innerHTML = `
+    <div class="quiz-top">
+      <span>${item.subject==="ss" ? "SOCIAL STUDIES" : "HISTORY"}</span>
+      <span>Q${quizIndex+1} / ${quizOrder.length}</span>
+    </div>
+    <div class="quiz-progress"><div style="width:${(quizIndex/quizOrder.length)*100}%"></div></div>
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-explain" id="quizExplain">${item.explain}</div>
+    <div class="quiz-footer">
+      <span style="font-family:var(--font-mono); font-size:11px; color:#6b5b33;">Score: ${quizScore}</span>
+      <button class="quiz-next" id="quizNext">Next →</button>
+    </div>
+  `;
+  card.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(quizAnswered) return;
+      quizAnswered = true;
+      const chosen = parseInt(btn.dataset.i);
+      card.querySelectorAll('.quiz-opt').forEach(b=>{
+        b.disabled = true;
+        if(parseInt(b.dataset.i) === item.answer) b.classList.add('correct');
+      });
+      if(chosen !== item.answer) btn.classList.add('wrong');
+      else quizScore++;
+      document.getElementById('quizExplain').classList.add('show');
+      document.getElementById('quizNext').classList.add('ready');
+      card.querySelector('.quiz-footer span').textContent = 'Score: ' + quizScore;
+    });
+  });
+  document.getElementById('quizNext').addEventListener('click', ()=>{
+    quizIndex++;
+    renderQuiz();
+  });
+}
+
+buildQuizOrder();
+renderQuiz();
+</script>
+</body>
+</html>
